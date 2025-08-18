@@ -1,0 +1,44 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --primary-dark: #1d1f1c; /* dark gray */
+  --secondary-gray: #41423c; /* medium gray */
+  --muted-green: #6e776a; /* muted green */
+  --cream: #ede1ce; /* cream */
+  --radius: 0.625rem;
+  --background: var(--primary-dark);
+  --foreground: var(--cream);
+  --card: var(--secondary-gray);
+  --card-foreground: var(--cream);
+  --popover: var(--secondary-gray);
+  --popover-foreground: var(--cream);
+  --primary: var(--primary-dark);
+  --primary-foreground: var(--cream);
+  --secondary: var(--secondary-gray);
+  --secondary-foreground: var(--cream);
+  --muted: var(--muted-green);
+  --muted-foreground: var(--cream);
+  --accent: var(--muted-green);
+  --accent-foreground: var(--cream);
+  --destructive: #b00020;
+  --border: var(--secondary-gray);
+  --input: var(--muted-green);
+  --ring: var(--muted-green);
+  /* Remove unused chart/sidebar/accent/highlight variables for clarity */
+}
+
+/* Removed stray variables and duplicate custom properties. All variables are now inside :root. */
+
+@layer base {
+  * {
+    border-color: var(--border);
+    outline-color: var(--ring);
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+  }
+}

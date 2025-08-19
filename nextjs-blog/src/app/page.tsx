@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { BlogCard } from "../components/BlogCard";
 import { HeroSection } from "../components/HeroSection";
 import { Blog8 } from "../components/blog8";
 import { supabase } from "../lib/supabaseClient";
@@ -26,79 +27,118 @@ export default function Home() {
   }, []);
 
   return (
-  <div className="min-h-screen bg-[var(--primary-dark)] text-[var(--foreground)] font-sans flex flex-col items-center">
-    {/* Hero Section */}
-    <HeroSection
-      title={featured ? featured.title : "Leadership in times of uncertainty"}
-      subtitle={featured ? featured.content?.slice(0, 120) : "Let’s tackle the most trending topic nowadays: working from home and how it relates to one of the most sought-after skillset: leadership."}
-      image={"/next.svg"}
-      cta={{ label: "Read More", href: "#" }}
-    />
-  {/* Shadcn Blog8 Section */}
-  <div className="w-full flex justify-center">
-    <Blog8 />
-  </div>
+    <div className="min-h-screen bg-[var(--primary-dark)] text-[var(--foreground)] font-sans">
 
-      {/* Horizontal Recent Posts */}
-  <section className="bg-[var(--primary-dark)] py-6 px-8 flex gap-4 overflow-x-auto border-b w-full max-w-6xl mx-auto justify-center">
-        {posts.slice(0, 5).map(post => (
-            <div key={post.id} className="min-w-[220px] bg-[var(--primary-dark)] border border-[var(--secondary-green)] rounded shadow p-4 flex flex-col justify-between">
-            <span className="bg-[var(--secondary-green)] text-white px-2 py-1 rounded-full text-xs font-semibold mb-2">{post.category || "News"}</span>
-            <h3 className="font-bold text-lg mb-1">{post.title}</h3>
-            <p className="text-sm text-gray-700 mb-2">{post.content?.slice(0, 60)}...</p>
-            <span className="text-xs text-gray-500">{new Date(post.created_at).toLocaleDateString()}</span>
-            <a href="#" className="text-[var(--secondary-green)] hover:underline text-xs mt-2">Read More</a>
-          </div>
-        ))}
-      </section>
+      {/* Navbar is handled globally */}
 
-      {/* Featured Categories */}
-  <section className="py-12 px-8 bg-[var(--primary-dark)] w-full max-w-6xl mx-auto text-center">
-        <h2 className="text-2xl font-bold mb-6">Featured Categories</h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {categories.map(cat => (
-            <div key={cat.name} className="bg-[var(--primary-dark)] border border-[var(--secondary-green)] rounded-lg shadow p-4 flex flex-col items-center">
-              <Image src={cat.image} alt={cat.name} width={200} height={120} className="rounded mb-4 object-cover" />
-              <span className="font-bold text-lg mb-2 text-[var(--secondary-green)]">{cat.name}</span>
-            </div>
-          ))}
+      {/* Hero + Featured Article */}
+      <section className="w-full max-w-6xl mx-auto py-12 px-4 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+        <div className="flex flex-col gap-4 justify-center">
+          <span className="bg-[var(--muted-green)] text-white px-3 py-1 rounded-full text-xs font-semibold w-fit">New! 8 min read</span>
+          <h1 className="text-4xl md:text-5xl font-bold mb-2">{featured ? featured.title : "Unlocking Efficiency: The Power Of A Modern POS System"}</h1>
+          <p className="text-lg text-[var(--cream)] mb-4">{featured ? featured.content?.slice(0, 120) : "In today's fast-paced business landscape, efficiency is key to success. From small local shops to large-scale enterprises, businesses are constantly seeking ways to streamline their operations and enhance customer experiences."}</p>
+          <a href="#" className="text-[var(--muted-green)] font-semibold hover:underline">Read More →</a>
+        </div>
+        <div className="flex justify-center items-center">
+          <Image src="/hero-pos.jpg" alt="POS System" width={480} height={320} className="rounded-lg object-cover shadow-lg" />
         </div>
       </section>
 
-      {/* Featured Articles */}
-  <section className="py-12 px-8 bg-[var(--primary-dark)] w-full max-w-6xl mx-auto text-center">
-        <h2 className="text-2xl font-bold mb-6">Featured Articles</h2>
+      {/* Recent Articles */}
+      <section className="w-full max-w-6xl mx-auto py-8 px-4">
+        <h2 className="text-2xl font-bold mb-6">Our Recent Articles</h2>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {posts.slice(0, 3).map(post => (
+              <BlogCard key={post.id} post={post} />
+            ))}
+        </div>
+      </section>
+
+      {/* Trending Articles */}
+      <section className="w-full max-w-6xl mx-auto py-8 px-4">
+        <h2 className="text-2xl font-bold mb-6">Trending Articles You Need To Read</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {posts.slice(0, 4).map(post => (
-            <div key={post.id} className="bg-[var(--primary-dark)] border border-[var(--secondary-green)] rounded-lg shadow p-6 flex flex-col justify-between">
-              <h3 className="font-bold text-xl mb-2 text-[var(--secondary-green)]">{post.title}</h3>
-              <p className="mb-4 text-gray-700">{post.content?.slice(0, 120)}...</p>
-              <span className="text-xs text-gray-500 mb-2">{new Date(post.created_at).toLocaleDateString()}</span>
-              <a href="#" className="text-[var(--secondary-green)] hover:underline">Read More</a>
-            </div>
-          ))}
+            {posts.slice(3, 7).map(post => (
+              <BlogCard key={post.id} post={post} />
+            ))}
+        </div>
+      </section>
+
+      {/* Tips & Tricks Section */}
+      <section className="w-full max-w-6xl mx-auto py-8 px-4">
+        <h2 className="text-2xl font-bold mb-6">Insider Tips and Tricks for Maximum Efficiency</h2>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="bg-blue-600 text-white rounded-lg shadow p-6 flex flex-col justify-between">
+            <h3 className="font-bold text-lg mb-2">Efficiency Enhancements</h3>
+            <p className="mb-4">How to leverage automation features to eliminate manual tasks and save time.</p>
+            <a href="#" className="underline">Read case study →</a>
+          </div>
+          <div className="bg-[var(--secondary-gray)] text-[var(--cream)] rounded-lg shadow p-6 flex flex-col justify-between">
+            <h3 className="font-bold text-lg mb-2">Inventory Management</h3>
+            <p className="mb-4">How to utilize reporting and analytics features to make data-driven decisions about inventory purchasing and replenishment.</p>
+            <a href="#" className="underline text-[var(--muted-green)]">Read case study →</a>
+          </div>
+          <div className="bg-[var(--secondary-gray)] text-[var(--cream)] rounded-lg shadow p-6 flex flex-col justify-between">
+            <h3 className="font-bold text-lg mb-2">Payment Processing</h3>
+            <p className="mb-4">Best practices for ensuring secure and efficient payment processing with Tumbas POS system.</p>
+            <a href="#" className="underline text-[var(--muted-green)]">Read case study →</a>
+          </div>
         </div>
       </section>
 
       {/* Footer */}
-  <footer className="bg-[var(--primary-dark)] text-white py-12 mt-12 w-full flex justify-center">
-        <div className="max-w-5xl mx-auto flex flex-col md:flex-row justify-between items-center px-4">
-          <div className="mb-4 md:mb-0 flex items-center gap-2">
-            <Image src="/next.svg" alt="Logo" width={32} height={32} />
-            <span className="font-bold text-lg">School Organization</span>
+      <footer className="w-full bg-[var(--secondary-gray)] text-[var(--cream)] py-12 mt-12">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 px-4">
+          <div>
+            <h4 className="font-bold mb-2">Customers</h4>
+            <ul className="space-y-1 text-sm">
+              <li>Sign In</li>
+              <li>System Status</li>
+              <li>Refer a Restaurant</li>
+              <li>Tumbas Central</li>
+            </ul>
           </div>
-          <div className="flex gap-6 mb-4 md:mb-0">
-            <a href="#" className="hover:underline">Facebook</a>
-            <a href="#" className="hover:underline">Twitter</a>
-            <a href="#" className="hover:underline">Instagram</a>
+          <div>
+            <h4 className="font-bold mb-2">Products</h4>
+            <ul className="space-y-1 text-sm">
+              <li>Point of Sale</li>
+              <li>Software</li>
+              <li>Hardware</li>
+              <li>Integrations</li>
+              <li>Product Policy</li>
+            </ul>
           </div>
-          <div className="flex flex-col gap-2">
-            <a href="/" className="hover:underline">Home</a>
-            <a href="/blog" className="hover:underline">Articles</a>
-            <a href="/privacy" className="hover:underline">Privacy</a>
+          <div>
+            <h4 className="font-bold mb-2">Resources</h4>
+            <ul className="space-y-1 text-sm">
+              <li>Blog</li>
+              <li>Resource Center</li>
+              <li>Podcast</li>
+              <li>Webinar</li>
+            </ul>
+          </div>
+          <div>
+            <h4 className="font-bold mb-2">Company</h4>
+            <ul className="space-y-1 text-sm">
+              <li>About Us</li>
+              <li>News</li>
+              <li>Community</li>
+              <li>Careers</li>
+              <li>Investors</li>
+              <li>Licenses</li>
+              <li>Leaderships</li>
+            </ul>
           </div>
         </div>
-        <div className="text-center mt-6 text-xs">Brought to you with <span className="text-red-500">♥</span> by School Organization | This Blog is Creative Commons Licensed</div>
+        <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center mt-8 px-4">
+          <div className="flex gap-4 text-sm">
+            <span>Instagram</span>
+            <span>Twitter</span>
+            <span>Facebook</span>
+            <span>LinkedIn</span>
+          </div>
+          <div className="text-xs mt-4 md:mt-0">Tumbas 2024, all Rights Reserved</div>
+        </div>
       </footer>
     </div>
   );
